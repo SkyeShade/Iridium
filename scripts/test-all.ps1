@@ -30,14 +30,6 @@ function Invoke-Suite {
     $results.Add([pscustomobject]@{ Suite = $Name; Result = $status })
 }
 
-function Add-SkippedSuite {
-    param([Parameter(Mandatory)] [string] $Name, [Parameter(Mandatory)] [string] $Reason)
-
-    Write-Host ""
-    Write-Host "[Iridium] $Name skipped: $Reason" -ForegroundColor Yellow
-    $results.Add([pscustomobject]@{ Suite = $Name; Result = "skipped ($Reason)" })
-}
-
 Push-Location $repositoryRoot
 try {
     # Some tests read build output that Iridium.Tests does not build itself: MediaBuildVersionTests checks
@@ -58,16 +50,12 @@ try {
         node --test @javaScriptTests
     }
 
+    # The desktop tests only use Node built-ins, so they run without 'npm ci'.
     $desktopRoot = Join-Path $repositoryRoot "Iridium.Desktop"
-    if (Test-Path -LiteralPath (Join-Path $desktopRoot "node_modules")) {
-        Invoke-Suite "Desktop app tests (Iridium.Desktop)" {
-            Push-Location $desktopRoot
-            try { npm test }
-            finally { Pop-Location }
-        }
-    }
-    else {
-        Add-SkippedSuite "Desktop app tests (Iridium.Desktop)" "run 'npm ci' in Iridium.Desktop first"
+    Invoke-Suite "Desktop app tests (Iridium.Desktop)" {
+        Push-Location $desktopRoot
+        try { node --test }
+        finally { Pop-Location }
     }
 }
 finally { Pop-Location }

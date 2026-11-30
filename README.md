@@ -32,7 +32,7 @@ directly, and talk in voice channels and DM calls with screen sharing.
 
 - Accounts on a Node, with optional password recovery by email (when the Node has SMTP configured).
   Registration can be closed per Node.
-- Several saved Nodes and saved accounts in one client, with quick account switching.
+- Several saved accounts in one client, with quick account switching.
 - Profiles with display name, pronouns, a Markdown bio, avatars (including animated GIF and WebP) and
   banners, each with a crop editor and a set of saved presets. Members can use a different display name
   and avatar in each community.
@@ -97,8 +97,9 @@ There is no camera video at the moment; video is screen sharing only.
 ### In the browser
 
 Open the address of a Node, for example <https://iridiumonline.net>, and create an account or sign in.
-The web client is served by the Node itself, so it is always the version that Node runs. You can add
-other Nodes and accounts from the sign-in screen and from Settings.
+The web client is served by the Node itself, so it is always the version that Node runs. To use a
+different Node, open that Node's address. You can keep several accounts on the same Node and switch
+between them.
 
 ### Desktop app (Windows)
 
@@ -238,8 +239,8 @@ Run every suite from the repository root:
 ```
 
 It builds the solution (Debug, plus a Release build of Iridium.Server, which some flow tests start),
-runs `dotnet test`, runs every file in `Iridium.Tests/JavaScript` with `node --test`, and runs `npm test`
-in `Iridium.Desktop` (skipped until `npm ci` has been run there). It exits non-zero if any suite fails.
+runs `dotnet test`, runs every file in `Iridium.Tests/JavaScript` with `node --test`, and runs the
+desktop app's tests in `Iridium.Desktop` (they only need Node.js). It exits non-zero if any suite fails.
 
 To run one suite on its own:
 
