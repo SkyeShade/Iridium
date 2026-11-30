@@ -23,15 +23,17 @@ The deployment layout is:
 From the repository root in PowerShell:
 
 ```powershell
-./scripts/build-linux-release.ps1 -Version 0.1.0
+./scripts/build-linux-release.ps1 -Version 0.2.12-alpha
 ```
 
 The archive is written to `release/iridium-linux-x64.tar.gz`. Upload that file as a GitHub Release
-asset. `release/` is ignored by Git.
+asset (releases are tagged `v<version>`, for example `v0.2.12-alpha`). `release/` is ignored by Git.
+Then attach the desktop installer to the same release; see [Desktop app](desktop-app.md#updates).
 
 ## First install
 
-The examples assume Debian/Ubuntu, nginx, systemd, and the `iridium.example.com` hostname. Review the
+The examples assume Debian/Ubuntu, nginx, systemd, and the `iridium.example.com` hostname, and are run
+from a checkout of this repository on the VPS (they install `scripts/` and `deploy/` files). Review the
 templates before installing them.
 
 ```bash
@@ -68,14 +70,15 @@ Run the first installation with a direct public GitHub Release asset URL:
 
 ```bash
 sudo /opt/iridium/scripts/update-iridium.sh \
-  https://github.com/OWNER/REPO/releases/download/v0.1.0/iridium-linux-x64.tar.gz
+  https://github.com/SkyeShade/Iridium/releases/download/v0.2.12-alpha/iridium-linux-x64.tar.gz
 ```
 
-For a private release, export a short-lived token before using `sudo` and explicitly preserve it:
+For a release in a private repository (for example your own private fork), export a short-lived token
+before using `sudo` and explicitly preserve it:
 
 ```bash
 sudo --preserve-env=GITHUB_TOKEN /opt/iridium/scripts/update-iridium.sh \
-  https://github.com/OWNER/REPO/releases/download/v0.1.0/iridium-linux-x64.tar.gz
+  https://github.com/<owner>/<repository>/releases/download/<tag>/iridium-linux-x64.tar.gz
 ```
 
 The token is sent only as the download authorization header and is not stored.
@@ -84,12 +87,16 @@ Configure TLS in nginx before exposing the service publicly. nginx serves `/opt/
 directly and proxies `/api/` and `/hubs/` to Kestrel on `127.0.0.1:5080`; there is no separate web
 service.
 
+Voice channels, DM calls and screen sharing need a LiveKit server; see
+[Node media deployment](voice-calls.md). Without it, set `Media:Provider` to `Disabled` for a text-only
+Node.
+
 ## Update
 
 ```bash
 ssh your-vps
 sudo /opt/iridium/scripts/update-iridium.sh \
-  https://github.com/OWNER/REPO/releases/download/v0.1.1/iridium-linux-x64.tar.gz
+  https://github.com/SkyeShade/Iridium/releases/download/v0.2.12-alpha/iridium-linux-x64.tar.gz
 ```
 
 The updater downloads and validates the archive before stopping the server. It then backs up the
