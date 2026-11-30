@@ -43,6 +43,8 @@ secrets.json
 *.pfx
 *.p12
 *.key
+# The web client's local Development override (for example Media:UseLiveKit)
+/Iridium.Web/wwwroot/appsettings.Development.json
 
 # Frontend dependencies
 node_modules/
@@ -68,13 +70,9 @@ Desktop.ini
 Iridium.Server/data/
 /Iridium.Web/wwwroot/media-build.json
 release/
+release-check/
 buildcheck/
 testruns/
 
 # Local/generated media audit notes
 scripts/media-audit/
-
-
-*.db
-*.db-shm
-*.db-wal
