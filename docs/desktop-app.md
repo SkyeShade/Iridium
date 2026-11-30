@@ -42,6 +42,9 @@ $env:IRIDIUM_NODE_URL = "http://localhost:5185"   # optional: point at a local n
 npm start
 ```
 
+`IRIDIUM_USER_DATA_DIR` gives a dev or test run its own profile folder, so it doesn't share logins (or the
+single-instance lock) with an installed copy of the app. The app writes its log to `logs/main.log` in that folder.
+
 To try the update flow without publishing, serve another build's `dist` folder on localhost and start a
 packaged build with `IRIDIUM_UPDATE_URL=http://localhost:<port>/`. Closing that app installs the test
 version for real (install on quit), so uninstall it afterwards.
