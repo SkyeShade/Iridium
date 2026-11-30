@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
+import { microphoneCaptureConstraints } from "../../Iridium.Web/wwwroot/js/noiseSuppression.js";
 
 const source = readFileSync(new URL("../../Iridium.Web/wwwroot/js/liveKitMedia.js", import.meta.url), "utf8");
 const start = source.indexOf("const sessions = new Map();");
@@ -9,6 +10,8 @@ const end = source.indexOf("function statsSummary(");
 assert.ok(start >= 0 && end > start, "Unable to locate the deployed LiveKit quality policy.");
 
 const context = {
+    // The sliced source loses liveKitMedia.js's imports, so provide the ones the policy calls.
+    microphoneCaptureConstraints,
     globalThis: {
         LivekitClient: {
             Room: class {},
