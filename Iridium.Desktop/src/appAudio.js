@@ -106,6 +106,9 @@ function createAppAudio({ app, log }) {
             return { id: capture.id, sampleRate: capture.sampleRate, channels: capture.channels };
         },
         stop,
+        stopOwnedBy(contents, id) {
+            if (captures.get(id)?.contents === contents) stop(id);
+        },
         stopFor(contents) {
             if (pending?.contents === contents) stop(pending.id);
             for (const capture of [...captures.values()]) if (capture.contents === contents) stop(capture.id);

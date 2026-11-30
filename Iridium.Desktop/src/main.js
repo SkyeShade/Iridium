@@ -182,19 +182,26 @@ async function pickDisplaySource() {
     return source ? { source, audio: choice.audio === true } : null;
 }
 
+// Each channel only answers the view it belongs to, so a page (e.g. a compromised node) can't drive the
+// title bar, answer the screen picker or stop another capture.
+const fromTitleBar = event => event.sender === titleView?.webContents;
+const fromPicker = event => event.sender === pickerView?.webContents;
+const fromContent = event => event.sender === contentView?.webContents;
+
 function wireIpc() {
-    ipcMain.handle('titlebar:info', () => ({ nodeUrl: nodeUrl(), update: updater.getState() }));
-    ipcMain.handle('titlebar:change-node', (_event, address) => {
+    ipcMain.handle('titlebar:info', event => fromTitleBar(event) ? { nodeUrl: nodeUrl(), update: updater.getState() } : null);
+    ipcMain.handle('titlebar:change-node', (event, address) => {
+        if (!fromTitleBar(event)) return { ok: false, error: 'Not allowed' };
         const normalized = normalizeNodeUrl(address);
         if (!normalized) return { ok: false, error: 'Not a valid node address' };
         settings.update({ nodeUrl: normalized });
         contentView.webContents.loadURL(normalized);
         return { ok: true, nodeUrl: normalized };
     });
-    ipcMain.on('titlebar:install-update', () => updater.install());
-    ipcMain.on('picker:choose', (_event, choice) => resolvePicker?.(choice));
-    ipcMain.handle('app-audio:take', event => appAudio.take(event.sender));
-    ipcMain.on('app-audio:stop', (event, id) => appAudio.stop(id));
+    ipcMain.on('titlebar:install-update', event => { if (fromTitleBar(event)) updater.install(); });
+    ipcMain.on('picker:choose', (event, choice) => { if (fromPicker(event)) resolvePicker?.(choice); });
+    ipcMain.handle('app-audio:take', event => fromContent(event) ? appAudio.take(event.sender) : null);
+    ipcMain.on('app-audio:stop', (event, id) => appAudio.stopOwnedBy(event.sender, id));
 }
 
 app.on('second-instance', () => {
