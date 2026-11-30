@@ -165,6 +165,12 @@ if (app.Environment.IsDevelopment())
     app.UseCors("DevelopmentClient");
 }
 app.UseRateLimiter();
+// User media is served from the app's own origin; never let a browser sniff it into something scriptable.
+app.Use((context, next) =>
+{
+    context.Response.Headers.XContentTypeOptions = "nosniff";
+    return next(context);
+});
 
 app.MapGet("/api/server-info", (ConnectionCounter connections, ICommunityLimitsService limitService,
         INodeMediaSessionService nodeMedia) =>

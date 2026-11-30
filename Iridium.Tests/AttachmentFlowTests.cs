@@ -105,6 +105,7 @@ public sealed class AttachmentFlowTests
             {
                 Assert.Equal(HttpStatusCode.OK, full.StatusCode);
                 Assert.Equal("video/mp4", full.Content.Headers.ContentType?.MediaType);
+                Assert.Equal("nosniff", Assert.Single(full.Headers.GetValues("X-Content-Type-Options")));
                 Assert.Equal(videoBytes, await full.Content.ReadAsByteArrayAsync());
             }
             using (var rangeRequest = new HttpRequestMessage(HttpMethod.Get, playback.Url))
