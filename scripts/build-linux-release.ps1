@@ -18,6 +18,12 @@ $archivePath = Join-Path $releaseRoot "iridium-linux-x64.tar.gz"
 $archiveVerificationRoot = Join-Path $releaseRoot ".verify-linux-x64"
 $legacySourceMediaManifest = Join-Path $repositoryRoot "Iridium.Web/wwwroot/media-build.json"
 $mediaBuildId = [Guid]::NewGuid().ToString("N")
+# GPL and third-party notices that ship at the archive root. The other third-party licences are in web/.
+$licenseFiles = @(
+    (Join-Path $repositoryRoot "LICENSE"),
+    (Join-Path $repositoryRoot "THIRD_PARTY_NOTICES.md"),
+    (Join-Path $repositoryRoot "Iridium.Protocol/UNICODE-LICENSE.txt")
+)
 
 function Invoke-Checked {
     param(
@@ -141,6 +147,7 @@ try {
         mediaBuildId = $mediaBuildId
         createdAtUtc = [DateTimeOffset]::UtcNow.ToString("O")
     } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $stagingRoot "release.json") -Encoding utf8
+    Copy-Item -LiteralPath $licenseFiles -Destination $stagingRoot
 
     if (-not (Test-Path -LiteralPath (Join-Path $serverOutput "Iridium.Server"))) {
         throw "The server publish output does not contain Iridium.Server."
@@ -160,6 +167,15 @@ try {
     }
     if (@(Get-ChildItem -LiteralPath (Join-Path $packagedWebRoot "_framework") -Filter "Iridium.Web*.wasm").Count -ne 1) {
         throw "The archive does not contain exactly one fingerprinted Iridium.Web WASM assembly."
+    }
+    $packagedLicenses = @($licenseFiles | ForEach-Object { Split-Path -Leaf $_ }) + @(
+        "web/vendor/twemoji/LICENSE-GRAPHICS", "web/vendor/twemoji/LICENSE-CODE",
+        "web/lib/web-noise-suppressor/LICENSE", "web/lib/web-noise-suppressor/LICENSE-RNNOISE",
+        "web/lib/web-noise-suppressor/LICENSE-RNNOISE-WASM", "web/lib/livekit/LICENSE")
+    foreach ($license in $packagedLicenses) {
+        if (-not (Test-Path -LiteralPath (Join-Path $archiveVerificationRoot $license))) {
+            throw "The archive does not contain $license."
+        }
     }
     Write-Host "[Iridium] Verified packaged media build ID: $mediaBuildId"
     Write-Host "[Iridium] Release ready: $archivePath"

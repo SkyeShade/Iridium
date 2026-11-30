@@ -48,8 +48,14 @@ $assets = @(
     (Join-Path $distRoot "Iridium-Setup-$Version.exe.blockmap"),
     (Join-Path $distRoot "latest.yml")
 )
-foreach ($asset in $assets) {
-    if (-not (Test-Path $asset)) { throw "Expected build output is missing: $asset" }
+$unpackedResources = Join-Path $distRoot "win-unpacked\resources"
+$packagedFiles = $assets + @(
+    (Join-Path $unpackedResources "LICENSE"),
+    (Join-Path $unpackedResources "THIRD_PARTY_NOTICES.md"),
+    (Join-Path $unpackedResources "bin\iridium-app-audio.exe")
+)
+foreach ($file in $packagedFiles) {
+    if (-not (Test-Path $file)) { throw "Expected build output is missing: $file" }
 }
 Write-Host "[Iridium Desktop] Installer ready: $($assets[0])"
 
