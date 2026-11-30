@@ -58,7 +58,8 @@ copyright 2019 Federico Zivolo. The MIT License text is at the end of this file.
 
 ## Server release
 
-The Linux release is self-contained, so `server/` includes the following.
+The Linux release is self-contained, so `server/` also includes the .NET runtime and the server's NuGet
+dependencies.
 
 - The .NET runtime and ASP.NET Core, under the MIT License, copyright .NET Foundation and Contributors. The
   components they include are listed in `THIRD-PARTY-NOTICES.TXT` in the `Microsoft.NETCore.App.Runtime.linux-x64`
