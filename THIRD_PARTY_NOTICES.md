@@ -35,3 +35,23 @@ Iridium bundles the RNNoise worklet and WebAssembly builds from
   2007-2017, 2024 Jean-Marc Valin, 2023 Amazon, 2017 Mozilla, 2005-2017 Xiph.Org Foundation and
   2003-2004 Mark Borgerding. The license is included at
   `Iridium.Web/wwwroot/lib/web-noise-suppressor/LICENSE-RNNOISE`.
+
+## LiveKit client SDK 2.22.0
+
+Iridium bundles the [LiveKit JavaScript client SDK](https://github.com/livekit/client-sdk-js) 2.22.0 in
+`Iridium.Web/wwwroot/lib/livekit` for voice and screen-share media. It is licensed under the Apache License 2.0
+(copyright LiveKit, Inc.). The license is included at `Iridium.Web/wwwroot/lib/livekit/LICENSE`.
+
+## Bootstrap 5.3.3
+
+Iridium bundles [Bootstrap](https://getbootstrap.com/) 5.3.3 in `Iridium.Web/wwwroot/lib/bootstrap`. Bootstrap is
+licensed under the MIT License, copyright 2011-2024 The Bootstrap Authors; the notice is kept in the header of each
+bundled file.
+
+## Desktop app
+
+The Windows desktop app is built with [Electron](https://www.electronjs.org/) (MIT License, copyright OpenJS
+Foundation and Electron contributors), which includes Chromium and other components under their own licenses; the
+installed app carries them in `LICENSE.electron.txt` and `LICENSES.chromium.html`. Updates use
+[electron-updater](https://github.com/electron-userland/electron-builder) (MIT License, copyright Loopline Systems
+and electron-builder contributors).

@@ -280,5 +280,7 @@ Details: [docs/vps-deployment.md](docs/vps-deployment.md) and [docs/desktop-app.
 
 ## Licence
 
-No licence has been chosen for Iridium yet. Third-party components keep their own licences; see
+Iridium is free software under the [GNU General Public License v3.0](LICENSE) or (at your option) any
+later version. You can use, change and share it, and anything you distribute that's built on it must stay
+under the GPL with its source available. Third-party components keep their own licences; see
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
