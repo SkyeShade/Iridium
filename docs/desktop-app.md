@@ -1,7 +1,7 @@
 # Desktop app
 
-`Iridium.Desktop/` is an Electron shell for Windows. It loads the web client from `https://iridiumonline.net` by
-default; click the Node's address in the title bar to switch Nodes. Web client changes ship with the Node. Electron,
+`Iridium.Desktop/` is an Electron shell for Windows. It loads the web client from a Node; click the Node's address in
+the title bar to switch Nodes. Web client changes ship with the Node. Electron,
 the installer and the audio helper ship with desktop releases.
 
 - Iridium has its own screen-share picker with Applications and Screens tabs. With "Share sound" on, a small native

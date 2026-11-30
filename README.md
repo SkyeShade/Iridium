@@ -6,13 +6,12 @@
 
 Iridium is a chat app in the style of Discord that runs on community-hosted servers, called Nodes,
 instead of one central service. Anyone can host a Node. Accounts belong to the Node they were created on
-and are written as `username@node`, for example `name@iridiumonline.net`. Inside a Node, people create
+and are written as `username@node`, for example `name@chat.example.org`. Inside a Node, people create
 communities (shown as "Servers" in the app) with text, voice and forum channels, message each other
 directly, and talk in voice channels and DM calls with screen sharing.
 
 Iridium is in alpha.
 
-- Public Node: <https://iridiumonline.net>
 - Latest release and Windows desktop installer: <https://github.com/SkyeShade/Iridium/releases/latest>
 
 ## Contents
@@ -100,7 +99,7 @@ The call UI supports screen sharing only. There's no camera video yet.
 
 ### In the browser
 
-Open the address of a Node, for example <https://iridiumonline.net>, and sign in, or create an account if
+Open the address of a Node, for example `https://chat.example.org`, and sign in, or create an account if
 the Node has registration open. To talk to friends, use the same Node they do; an account on another Node
 is a separate account. You can keep several accounts on the same Node and switch between them.
 
@@ -116,8 +115,8 @@ Download `Iridium-Setup-<version>.exe` from the
 
 - The installer isn't code-signed, so Windows may show a SmartScreen warning. Choose "More info", then
   "Run anyway".
-- The app loads the web client from a Node, by default `https://iridiumonline.net`. Click the Node's
-  address in the title bar to use a different Node.
+- The app loads the web client from a Node. Click the Node's address in the title bar to choose which
+  Node to use.
 - The app checks for updates at launch, then every 30 minutes until it finds one, and downloads it in the
   background. When the update is ready, a green download button appears at the top right of the title
   bar. Click it to restart into the new version, or quit the app to install it.
